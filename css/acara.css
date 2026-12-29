@@ -1,0 +1,95 @@
+/* Akad nikah dan resepsi */
+.path {
+  position: relative;
+  display: grid;
+  gap: 44px;
+  margin-top: 56px;
+  padding-left: 58px;
+  text-align: left;
+}
+.vine {
+  position: absolute;
+  left: -14px;
+  top: -10px;
+  height: calc(100% + 20px);
+  width: 64px;
+  overflow: visible;
+}
+.vine path {
+  fill: none;
+  stroke: var(--leaf);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--p, 1));
+  vector-effect: none;
+}
+.path > img {
+  position: absolute;
+  width: 44px;
+  translate: -50% -50%;
+  scale: clamp(0, (var(--p, 1) - var(--at)) * 9, 1);
+  rotate: calc(var(--p, 1) * 200deg);
+  z-index: 2;
+}
+.ev {
+  position: relative;
+  background: var(--white);
+  padding: 34px 26px 32px;
+  border-radius: 4px 60px 4px 60px;
+  box-shadow:
+    0 24px 44px -30px #6b522faa,
+    inset 0 0 0 1.5px #dcc9ab;
+}
+.ev h3 {
+  font:
+    400 clamp(44px, 12vw, 58px)/1 Imperial,
+    cursive;
+  margin: 0;
+}
+.ev em {
+  font-style: normal;
+  color: var(--soft);
+}
+.ev .jam {
+  font:
+    400 clamp(30px, 8vw, 40px)/1.1 Italiana,
+    serif;
+  margin: 4px 0 16px;
+}
+.ev b {
+  font-size: 20px;
+}
+.ev .acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+.pinik {
+  display: inline-block;
+  animation: hop 2.2s infinite;
+}
+@keyframes hop {
+  0%,
+  60%,
+  100% {
+    transform: none;
+  }
+  30% {
+    transform: translateY(-6px);
+  }
+}
+@media (min-width: 860px) {
+  .path {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 120px;
+    padding-left: 0;
+  }
+  .vine {
+    left: calc(50% - 32px);
+  }
+  .ev:last-child {
+    margin-top: 120px;
+  }
+}

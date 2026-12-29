@@ -1,0 +1,361 @@
+/* Dasar: font, warna, tombol, animasi umum, bunga */
+/* Ide: berjalan masuk lewat gapura bunga. Putih & beige; hijau hanya untuk daun; aksen madu untuk segel. */
+@font-face {
+  font-family: Imperial;
+  src: url(../font/imperial-script-latin-400-normal.woff2);
+  font-display: swap;
+}
+@font-face {
+  font-family: Italiana;
+  src: url(../font/italiana-latin-400-normal.woff2);
+  font-display: swap;
+}
+@font-face {
+  font-family: Alegreya;
+  src: url(../font/alegreya-sans-latin-400-normal.woff2);
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Alegreya;
+  src: url(../font/alegreya-sans-latin-500-normal.woff2);
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: Alegreya;
+  src: url(../font/alegreya-sans-latin-700-normal.woff2);
+  font-weight: 700;
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --white: #fffdf9;
+  --beige: #eee2d0;
+  --sand: #dfceb5;
+  --ink: #43382a;
+  --soft: #6d5e49;
+  --leaf: #55623f;
+  --honey: #a97f4c;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --spring: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--ink);
+  font:
+    18px/1.55 Alegreya,
+    'Trebuchet MS',
+    sans-serif;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+body.shut {
+  overflow: hidden;
+  height: 100svh;
+}
+h2 {
+  font:
+    400 clamp(36px, 9vw, 56px)/1.08 Italiana,
+    Georgia,
+    serif;
+  margin: 0;
+  text-wrap: balance;
+}
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+.in > p,
+.wreath p,
+#cnote {
+  text-wrap: balance;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+.name {
+  font:
+    400 clamp(50px, 14vw, 84px)/1.05 Imperial,
+    'Snell Roundhand',
+    cursive;
+  margin: 0;
+  word-spacing: 0.16em;
+}
+.sc {
+  position: relative;
+  padding: clamp(88px, 15vw, 150px) max(20px, 5vw);
+  text-align: center;
+  overflow: clip;
+}
+.in {
+  position: relative;
+  z-index: 2;
+  max-width: 1040px;
+  margin: auto;
+}
+.beige {
+  background: var(--beige);
+}
+.sand {
+  background: var(--sand);
+}
+.white {
+  background: var(--white);
+}
+/* tepi renda antar bagian */
+.lace::before {
+  content: '';
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 15px;
+  background: radial-gradient(circle at 13px 0, var(--up) 12px, transparent 12.6px) 0 0/26px 15px repeat-x;
+}
+.btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 10px 26px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--ink);
+  color: var(--white);
+  font:
+    500 18px/1.2 Alegreya,
+    sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.35s var(--spring),
+    background 0.3s,
+    box-shadow 0.3s;
+  box-shadow: 0 8px 20px -10px #43382a99;
+}
+@media (hover: hover) {
+  .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 26px -12px #43382abb;
+  }
+  .btn.line:hover {
+    background: var(--ink);
+    color: var(--white);
+  }
+}
+.btn:active {
+  transform: scale(0.95);
+}
+.btn.line {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+.btn svg,
+.ic {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.rip {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.4;
+  transform: translate(-50%, -50%) scale(0);
+  width: 20px;
+  height: 20px;
+  animation: rip 0.7s ease-out forwards;
+  pointer-events: none;
+}
+@keyframes rip {
+  to {
+    transform: translate(-50%, -50%) scale(24);
+    opacity: 0;
+  }
+}
+:focus-visible {
+  outline: 3px solid var(--honey);
+  outline-offset: 3px;
+}
+/* muncul saat digulir (hanya bila JS hidup) */
+.js .r {
+  opacity: 0;
+  transition:
+    opacity 0.9s var(--ease) var(--d, 0s),
+    transform 1.1s var(--ease) var(--d, 0s),
+    filter 0.9s var(--d, 0s);
+  transform: translateY(46px);
+}
+.js .r.left {
+  transform: translateX(-60px) rotate(-4deg);
+}
+.js .r.right {
+  transform: translateX(60px) rotate(4deg);
+}
+.js .r.zoom {
+  transform: scale(0.7);
+}
+.js .r.fold {
+  transform: perspective(900px) rotateX(-80deg);
+  transform-origin: 50% 0;
+}
+.js .r.blur {
+  filter: blur(12px);
+  transform: scale(1.08);
+}
+.js .r.go {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+h2 span {
+  display: inline-block;
+  white-space: pre;
+}
+.js h2 span {
+  opacity: 0;
+  transform: translateY(0.7em) rotate(9deg);
+  transition:
+    opacity 0.6s,
+    transform 0.9s var(--spring);
+  transition-delay: calc(var(--i) * 38ms);
+}
+.js h2.go span {
+  opacity: 1;
+  transform: none;
+}
+.pen {
+  padding: 0.12em 0.35em 0.22em;
+  margin-inline: -0.35em;
+}
+.js .pen {
+  -webkit-mask: linear-gradient(100deg, #000 45%, transparent 55%) 100% 0/230% 100%;
+  mask: linear-gradient(100deg, #000 45%, transparent 55%) 100% 0/230% 100%;
+  transition:
+    -webkit-mask-position 2.1s ease-out var(--d, 0.1s),
+    mask-position 2.1s ease-out var(--d, 0.1s);
+}
+.js .pen.go {
+  -webkit-mask-position: 0 0;
+  mask-position: 0 0;
+}
+/* bunga: tumbuh lalu berayun */
+.fl {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+}
+.f {
+  position: absolute;
+  display: block;
+  transform-origin: var(--o);
+  transform: translate(var(--t)) rotate(var(--r)) scale(var(--fx, 1), 1);
+}
+.js .f {
+  transition: transform 1.3s var(--spring) var(--d);
+  transform: translate(var(--t)) rotate(calc(var(--r) - 70deg)) scale(0);
+}
+.js .go > .f,
+.js .f.go {
+  transform: translate(var(--t)) rotate(var(--r)) scale(var(--fx, 1), 1);
+}
+.f img {
+  width: 100%;
+  max-width: none;
+  transform-origin: var(--o);
+  animation: sway 5.5s ease-in-out var(--d) infinite alternate;
+  animation-play-state: paused;
+}
+.live > .f img {
+  animation-play-state: running;
+}
+@keyframes sway {
+  from {
+    transform: rotate(-2.6deg);
+  }
+  to {
+    transform: rotate(2.6deg);
+  }
+}
+.sc:has(> .tl, > .tr) {
+  padding-top: clamp(150px, 41vw, 190px);
+}
+.sc:has(> .bl, > .br) {
+  padding-bottom: clamp(170px, 46vw, 230px);
+}
+.corner {
+  width: min(48vw, 380px);
+  aspect-ratio: 1;
+}
+.tl {
+  left: 0;
+  top: 0;
+}
+.tr {
+  right: 0;
+  top: 0;
+  transform: scaleX(-1);
+}
+.bl {
+  left: 0;
+  bottom: 0;
+  transform: scaleY(-1);
+}
+.br {
+  right: 0;
+  bottom: 0;
+  transform: scale(-1);
+}
+.shade {
+  position: absolute;
+  z-index: 0;
+  width: max(720px, 70vw);
+  max-width: none;
+  opacity: 0.17;
+  pointer-events: none;
+  animation: shade 9s ease-in-out infinite alternate;
+}
+@keyframes shade {
+  from {
+    transform: rotate(-3deg) translateX(-14px);
+  }
+  to {
+    transform: rotate(4deg) translateX(20px);
+  }
+}
+#petals {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 40;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

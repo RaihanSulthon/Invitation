@@ -1,0 +1,31 @@
+/* Penutup */
+#akhir {
+  height: 200svh;
+}
+#akhir .stage {
+  transform: scale(calc(1 + (1 - var(--p, 1)) * (1 - var(--p, 1)) * 2.6));
+}
+#akhir .say {
+  top: calc(50% - max(100svh, 78vw) * 0.255);
+  opacity: calc((var(--p, 1) - 0.3) * 3);
+}
+#akhir .veil {
+  opacity: calc(1 - var(--p, 1) * 3);
+}
+.mono {
+  width: calc(max(100svh, 78vw) * 0.12);
+  height: auto;
+  margin: 0 auto;
+}
+.bye {
+  position: absolute;
+  z-index: 3;
+  left: 20px;
+  right: 20px;
+  bottom: max(26px, 4svh);
+  text-align: center;
+  font:
+    400 clamp(23px, 6.2vw, 34px)/1.2 Italiana,
+    serif;
+  opacity: calc((var(--p, 1) - 0.7) * 4);
+}

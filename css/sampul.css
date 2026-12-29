@@ -1,0 +1,231 @@
+/* Sampul: pintu ganda, kartu, segel */
+#cover {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  perspective: 1500px;
+  transition: visibility 0s 3s;
+}
+.door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.1%;
+  background: var(--beige);
+  transition: transform 2.1s cubic-bezier(0.65, 0, 0.25, 1) 0.9s;
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+.door.l {
+  left: 0;
+  transform-origin: 0 50%;
+  box-shadow:
+    inset -1px 0 0 #cbb798,
+    inset -34px 0 50px -30px #a98c6455;
+}
+.door.d {
+  right: 0;
+  transform-origin: 100% 50%;
+  box-shadow:
+    inset 1px 0 0 #fff,
+    inset 34px 0 50px -30px #a98c6433;
+}
+.door svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+}
+.door .corner {
+  width: min(56vw, 400px);
+}
+.door .panel {
+  position: absolute;
+  inset: 18px;
+  border: 1.5px solid #d6c3a5;
+  border-radius: 180px 0 0 0;
+  box-shadow:
+    1px 1px 0 #fff,
+    inset 1px 1px 0 #fff;
+}
+.door.l .panel {
+  right: 0;
+  border-right: 0;
+}
+.door.d .panel {
+  left: 0;
+  border-left: 0;
+  border-radius: 0 180px 0 0;
+}
+.card {
+  position: absolute;
+  left: 50%;
+  top: calc(50% - 40px); /* naik sedikit: di bawah kartu ada segel, panah, dan petunjuk */
+  width: min(82vw, 370px);
+  margin-left: calc(min(82vw, 370px) / -2);
+  translate: 0 -50%;
+  padding: 46px 22px 84px;
+  text-align: center;
+  background: var(--white);
+  border-radius: 200px 200px 10px 10px;
+  box-shadow:
+    0 1px 0 #fff,
+    0 26px 50px -22px #6b522f99,
+    inset 0 0 0 9px var(--white),
+    inset 0 0 0 10px #dcc9ab;
+  transition:
+    transform 1.1s cubic-bezier(0.6, -0.3, 0.7, 0.4) 0.6s,
+    opacity 0.5s 1.2s;
+  /* backwards, bukan both: agar tidak mengunci kartu saat animasi buka */
+  animation: cardin 1.4s var(--ease) backwards;
+}
+@keyframes cardin {
+  from {
+    opacity: 0;
+    transform: translateY(70px) rotate(-3deg);
+  }
+}
+.card .name {
+  font-size: clamp(58px, 17vw, 76px);
+  line-height: 0.86;
+}
+.card .name i {
+  font-style: normal;
+  display: block;
+  font-size: 0.55em;
+  line-height: 1.1;
+  color: var(--honey);
+}
+.card p {
+  font-size: 18px;
+}
+#open {
+  position: absolute;
+  left: 50%;
+  bottom: -63px;
+  width: 126px;
+  height: 126px;
+  margin-left: -63px;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  color: #fff8ea;
+  transition: transform 0.5s var(--spring);
+}
+#open svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 6px 7px #5d401c80);
+  animation: beat 2.4s ease-in-out infinite;
+}
+@keyframes beat {
+  50% {
+    transform: scale(1.07) rotate(3deg);
+  }
+}
+.card {
+  z-index: 5;
+}
+.hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 79px);
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.25s;
+}
+/* panah goresan pena: ditulis sekali, lalu bergerak pelan ke arah segel */
+.hint svg {
+  position: absolute;
+  right: calc(50% + 51px);
+  bottom: 26px;
+  width: 62px;
+  height: 75px;
+  overflow: visible;
+  fill: none;
+  stroke: #8a6434;
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: tunjuk 1.5s ease-in-out 2.4s infinite;
+}
+.hint .alas {
+  stroke: var(--beige);
+  stroke-width: 7;
+}
+.hint path {
+  stroke-dasharray: 1;
+  animation: gores 0.9s ease-in-out 1.1s backwards;
+}
+.hint .ujung {
+  animation: gores 0.35s ease-out 1.95s backwards;
+}
+@keyframes gores {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  1% {
+    opacity: 1;
+  }
+}
+@keyframes tunjuk {
+  50% {
+    transform: translate(7px, -4px);
+  }
+}
+.hint span {
+  background: var(--white);
+  border-radius: 99px;
+  display: inline-block;
+  position: relative;
+  padding: 7px 24px;
+  white-space: nowrap;
+  box-shadow:
+    0 0 0 1px #dcc9ab,
+    0 8px 18px -10px #6b522f99;
+}
+#open .h1,
+#open .h2 {
+  transition:
+    transform 0.85s cubic-bezier(0.3, 0, 0.75, 0.7),
+    opacity 0.35s 0.5s;
+  transform-origin: 50% 50%;
+  transform-box: fill-box;
+}
+/* segel utuh menutupi garis retak, hilang saat dibuka */
+.opened #open .utuh {
+  visibility: hidden;
+}
+.opened #open .h1 {
+  transform: translate(-46px, 60px) rotate(-60deg);
+  opacity: 0;
+}
+.opened #open .h2 {
+  transform: translate(46px, 70px) rotate(70deg);
+  opacity: 0;
+}
+.opened #open svg {
+  animation-play-state: paused;
+}
+.opened .hint {
+  opacity: 0;
+}
+.opened .card {
+  transform: translateY(-120vh) rotate(5deg);
+  opacity: 0;
+}
+.opened .l {
+  transform: rotateY(-112deg);
+}
+.opened .d {
+  transform: rotateY(112deg);
+}
+.opened#cover {
+  visibility: hidden;
+  pointer-events: none;
+}

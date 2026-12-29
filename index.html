@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>Undangan Alya &amp; Bayu</title>
+    <meta
+      name="description"
+      content="Undangan pernikahan Alya &amp; Bayu, Sabtu 30 Januari 2027 di Graha Paramita II Bintaro."
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" type="image/png" href="img/ikon.png" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/sampul.css" />
+    <link rel="stylesheet" href="css/gapura.css" />
+    <link rel="stylesheet" href="css/hitung-mundur.css" />
+    <link rel="stylesheet" href="css/ayat.css" />
+    <link rel="stylesheet" href="css/mempelai.css" />
+    <link rel="stylesheet" href="css/galeri.css" />
+    <link rel="stylesheet" href="css/acara.css" />
+    <link rel="stylesheet" href="css/formulir.css" />
+    <link rel="stylesheet" href="css/tanda-kasih.css" />
+    <link rel="stylesheet" href="css/penutup.css" />
+    <link rel="stylesheet" href="css/tetap.css" />
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body>
+    <!-- ============ SAMPUL ============ -->
+    <div id="cover">
+      <div class="door l">
+        <div class="panel"></div>
+        <div class="fl corner tl go" data-set="corner"></div>
+        <div class="fl corner bl go" data-set="low"></div>
+      </div>
+      <div class="door d">
+        <div class="panel"></div>
+        <div class="fl corner tr go" data-set="low"></div>
+        <div class="fl corner br go" data-set="corner"></div>
+      </div>
+      <div class="card">
+        <p>The wedding of</p>
+        <p class="name">Alya<i>&amp;</i>Bayu</p>
+        <p style="margin-top: 14px">Sabtu, 30 Januari 2027</p>
+        <button id="open" aria-label="Buka undangan">
+          <svg viewBox="0 0 104 104">
+            <defs>
+              <image id="wax" href="img/segel.webp" width="104" height="104" />
+              <clipPath id="ha"><path d="M0 0H56L48 26 57 50 46 74 53 104H0Z" /></clipPath>
+              <clipPath id="hb"><path d="M104 0H56L48 26 57 50 46 74 53 104H104Z" /></clipPath>
+            </defs>
+            <g class="h1"><use href="#wax" clip-path="url(#ha)" /></g>
+            <g class="h2"><use href="#wax" clip-path="url(#hb)" /></g>
+            <use class="utuh" href="#wax" />
+          </svg>
+        </button>
+        <p class="hint">
+          <svg viewBox="0 0 58 70" aria-hidden="true">
+            <path class="alas" pathLength="1" d="M52 74C18 76 0 44 16 25 24 17.5 34 23 30 31 26 38 14 31 17 20 20 11 34 8 51 12" />
+            <path pathLength="1" d="M52 74C18 76 0 44 16 25 24 17.5 34 23 30 31 26 38 14 31 17 20 20 11 34 8 51 12" />
+            <path class="ujung" pathLength="1" d="M42 2.500C45 7.500 48 10.500 53 12.300 48.500 14.500 44.500 17.500 42 22" />
+          </svg>
+          <span>Ketuk di sini</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- ============ GAPURA ============ -->
+    <main>
+      <section class="walk" id="hero" data-p="pin">
+        <div class="pin">
+          <div class="stage">
+            <img src="img/scene.jpg" alt="" />
+            <div class="fl" data-set="arch"></div>
+          </div>
+          <div class="say">
+            <p class="r" style="--d: 0.2s">We're getting<br />married!</p>
+            <h1 class="name pen" style="--d: 0.6s">
+              <span>Alya</span><span style="font-size: 0.6em; line-height: 0.9">&amp;</span><span>Bayu</span>
+            </h1>
+            <p class="r" style="--d: 1.5s">
+              Meet us in<b>Banten,<br />Indonesia</b>
+            </p>
+          </div>
+          <div class="veil"></div>
+          <div class="cue">
+            Gulir ke bawah<svg class="ic" viewBox="0 0 26 34">
+              <path d="M5 6l8 8 8-8" />
+              <path d="M5 17l8 8 8-8" />
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ HITUNG MUNDUR ============ -->
+      <section class="sc white" id="hitung" data-p="view">
+        <div class="in">
+          <h2>Menghitung Hari</h2>
+          <p class="r" style="margin-top: 12px">Counting down the days&hellip;</p>
+          <div class="wreath">
+            <div class="fl" data-set="wreath"></div>
+            <div class="big" id="cd" aria-hidden="true"></div>
+            <p>hari</p>
+          </div>
+          <div class="units" aria-hidden="true">
+            <div class="r left">
+              <div class="n" id="ch"></div>
+              <p>jam</p>
+            </div>
+            <div class="r" style="--d: 0.12s">
+              <div class="n" id="cm"></div>
+              <p>menit</p>
+            </div>
+            <div class="r right" style="--d: 0.24s">
+              <div class="n" id="cs"></div>
+              <p>detik</p>
+            </div>
+          </div>
+          <p class="r" id="cnote" style="margin-top: 26px">
+            menuju resepsi, Sabtu 30 Januari 2027 pukul 19.00 WIB
+          </p>
+        </div>
+      </section>
+
+      <!-- ============ AYAT ============ -->
+      <section class="sc beige lace" id="ayat" style="--up: var(--white)">
+        <div class="hold">
+          <img class="shade" src="img/shade.webp" alt="" style="left: -140px; top: -60px" />
+          <div class="fl corner tr" data-set="low"></div>
+          <div class="fl corner bl" data-set="low"></div>
+          <div class="in">
+            <blockquote id="verse">
+              Di antara tanda-tanda (kebesaran)-Nya ialah bahwa Dia menciptakan pasangan-pasangan untukmu dari
+              (jenis) dirimu sendiri agar kamu merasa tenteram kepadanya. Dia menjadikan di antaramu rasa
+              cinta dan kasih sayang. Sesungguhnya pada yang demikian itu benar-benar terdapat tanda-tanda
+              (kebesaran Allah) bagi kaum yang berpikir.
+            </blockquote>
+            <cite class="pen">Ar-Rum: 21</cite>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ MEMPELAI ============ -->
+      <section class="sc white lace" id="mempelai" style="--up: var(--beige)">
+        <div class="in">
+          <h2>Kedua Mempelai</h2>
+          <div class="who">
+            <div class="arch o" data-p="view">
+              <div class="win">
+                <img src="img/groom.jpg" alt="Foto Bayu" style="object-position: 62% 50%" />
+              </div>
+              <div class="fl a" data-set="bouq"></div>
+            </div>
+            <div class="t">
+              <p class="r">The groom</p>
+              <h3 class="name pen">Bayu Septialdy Naratama Putra</h3>
+              <p class="r" style="--d: 0.25s; margin-top: 10px">
+                Putra dari<br /><b>Bapak Rd. Moh. Aif Ernalaga</b><br />&amp; <b>Ibu Yuliana Tresnawati</b>
+              </p>
+            </div>
+          </div>
+          <div class="who flip">
+            <div class="arch o" data-p="view">
+              <div class="win">
+                <img src="img/bride.jpg" alt="Foto Alya" style="object-position: 58% 50%" />
+              </div>
+              <div class="fl b" data-set="bouq"></div>
+            </div>
+            <div class="t">
+              <p class="r">The bride</p>
+              <h3 class="name pen">Alya Nabila Nur Fadiah</h3>
+              <p class="r" style="--d: 0.25s; margin-top: 10px">
+                Putri dari<br /><b>Bapak Fauzan</b><br />&amp; <b>Ibu Endang Tri Siswanti Handayani</b>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ GALERI ============ -->
+      <section class="sc sand lace" id="galeri" style="--up: var(--white)">
+        <img class="shade" src="img/shade.webp" alt="" style="right: -220px; top: -40px; opacity: 0.2" />
+        <div class="in" style="max-width: none">
+          <h2>Galeri</h2>
+          <div class="rail r blur" id="rail" tabindex="0" aria-label="Galeri foto">
+            <button>
+              <img
+                src="img/p01.webp"
+                width="1000"
+                height="1500"
+                loading="eager"
+                alt="Alya dan Bayu menari di depan pintu putih"
+                style="object-position: 50% 92%"
+              />
+            </button>
+            <button>
+              <img
+                src="img/p02.webp"
+                width="1000"
+                height="1500"
+                loading="eager"
+                alt="Alya dan Bayu duduk berdua, saling tersenyum"
+                style="object-position: 50% 62%"
+              />
+            </button>
+            <button>
+              <img
+                src="img/p03.webp"
+                width="1500"
+                height="1000"
+                loading="lazy"
+                alt="Alya merapikan rambut Bayu di jendela berbunga"
+                style="object-position: 50% 50%"
+              />
+            </button>
+            <button>
+              <img
+                src="img/p04.webp"
+                width="1000"
+                height="1500"
+                loading="lazy"
+                alt="Alya dan Bayu tersenyum di balik tangga kayu"
+                style="object-position: 50% 32%"
+              />
+            </button>
+            <button>
+              <img
+                src="img/p05.webp"
+                width="1000"
+                height="1500"
+                loading="lazy"
+                alt="Alya dan Bayu di tangga lengkung"
+                style="object-position: 50% 68%"
+              />
+            </button>
+            <button>
+              <img
+                src="img/p06.webp"
+                width="1500"
+                height="1000"
+                loading="lazy"
+                alt="Alya dan Bayu berpandangan di dekat pintu kayu"
+                style="object-position: 88% 50%"
+              />
+            </button>
+            <button>
+              <img
+                src="img/p07.webp"
+                width="1000"
+                height="1500"
+                loading="lazy"
+                alt="Alya dan Bayu di jendela yang terang"
+                style="object-position: 50% 82%"
+              />
+            </button>
+            <button>
+              <img
+                src="img/p08.webp"
+                width="1500"
+                height="1000"
+                loading="lazy"
+                alt="Alya dan Bayu mengintip dari balik tirai"
+                style="object-position: 54% 50%"
+              />
+            </button>
+            <button>
+              <img
+                src="img/p09.webp"
+                width="1500"
+                height="1000"
+                loading="lazy"
+                alt="Alya dan Bayu bergandengan tangan di taman"
+                style="object-position: 64% 50%"
+              />
+            </button>
+            <button>
+              <img
+                src="img/p10.webp"
+                width="1000"
+                height="1500"
+                loading="lazy"
+                alt="Alya dan Bayu berjalan di jalan setapak taman"
+                style="object-position: 50% 88%"
+              />
+            </button>
+            <button>
+              <img
+                src="img/p11.webp"
+                width="1000"
+                height="1500"
+                loading="lazy"
+                alt="Bayu memotret Alya yang memegang buket"
+                style="object-position: 50% 62%"
+              />
+            </button>
+            <button>
+              <img
+                src="img/p12.webp"
+                width="1500"
+                height="1000"
+                loading="lazy"
+                alt="Alya dan Bayu saling menatap di balik pintu kaca"
+                style="object-position: 52% 50%"
+              />
+            </button>
+            <button>
+              <img
+                src="img/p13.webp"
+                width="1500"
+                height="1000"
+                loading="lazy"
+                alt="Alya dan Bayu duduk, terlihat dari celah pintu"
+                style="object-position: 62% 50%"
+              />
+            </button>
+            <button>
+              <img
+                src="img/p14.webp"
+                width="1500"
+                height="1000"
+                loading="lazy"
+                alt="Alya dan Bayu memegang bingkai jendela kayu"
+                style="object-position: 58% 50%"
+              />
+            </button>
+            <button>
+              <img
+                src="img/p15.webp"
+                width="1000"
+                height="1500"
+                loading="lazy"
+                alt="Alya dan Bayu di bawah lengkung batu, dibingkai dedaunan"
+                style="object-position: 50% 50%"
+              />
+            </button>
+          </div>
+          <div class="gnav r">
+            <button class="btn" id="prev" aria-label="Foto sebelumnya">
+              <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg>
+            </button>
+            <div class="dots" id="dots"></div>
+            <button class="btn" id="next" aria-label="Foto berikutnya">
+              <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+      <dialog id="box" aria-label="Foto">
+        <img alt="" />
+        <div class="gnav">
+          <button class="btn" id="bp" aria-label="Foto sebelumnya">
+            <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg></button
+          ><button class="btn" id="shutbox" style="width: auto; padding: 10px 26px">Tutup</button
+          ><button class="btn" id="bn" aria-label="Foto berikutnya">
+            <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg>
+          </button>
+        </div>
+      </dialog>
+
+      <!-- ============ ACARA ============ -->
+      <section class="sc beige lace" id="acara" style="--up: var(--sand)">
+        <div class="fl corner tr" data-set="corner"></div>
+        <div class="in">
+          <h2>Rangkaian Acara</h2>
+          <div class="path" id="path" data-p="read">
+            <svg class="vine" viewBox="0 0 64 600" preserveAspectRatio="none" aria-hidden="true">
+              <path pathLength="1" d="M32 0C70 60-10 110 30 170S62 270 32 320-6 420 34 480 50 560 32 600" />
+            </svg>
+            <article class="ev r fold">
+              <h3>Akad nikah</h3>
+              <em>Hanya dihadiri oleh keluarga</em>
+              <p style="margin-top: 14px">Sabtu, 30 Januari 2027</p>
+              <p class="jam">15.00 – 17.00 WIB</p>
+              <b>Graha Paramita II Bintaro</b>
+              <p>PPG5+9QG, Pondok Pucung, Pondok Aren, South Tangerang City, Banten 15229, Indonesia</p>
+              <div class="acts">
+                <a class="btn" target="_blank" rel="noopener" href="https://maps.app.goo.gl/Hh2kg4vAgJ1q6HUs8"
+                  ><svg class="pinik" viewBox="0 0 24 24">
+                    <path d="M12 21s7-6.4 7-11.5A7 7 0 0 0 5 9.500C5 14.600 12 21 12 21Z" />
+                    <circle cx="12" cy="9.500" r="2.500" /></svg
+                  >Lihat lokasi</a
+                ><a
+                  class="btn line"
+                  target="_blank"
+                  rel="noopener"
+                  href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Akad%20Nikah%20Alya%20%26%20Bayu&dates=20270130T080000Z/20270130T100000Z&location=Graha%20Paramita%20II%20Bintaro"
+                  >Simpan tanggal</a
+                >
+              </div>
+            </article>
+            <article class="ev r fold">
+              <h3>Resepsi</h3>
+              <p style="margin-top: 14px">Sabtu, 30 Januari 2027</p>
+              <p class="jam">19.00 – 21.00 WIB</p>
+              <b>Graha Paramita II Bintaro</b>
+              <p>PPG5+9QG, Pondok Pucung, Pondok Aren, South Tangerang City, Banten 15229, Indonesia</p>
+              <div class="acts">
+                <a class="btn" target="_blank" rel="noopener" href="https://maps.app.goo.gl/Hh2kg4vAgJ1q6HUs8"
+                  ><svg class="pinik" viewBox="0 0 24 24">
+                    <path d="M12 21s7-6.4 7-11.5A7 7 0 0 0 5 9.500C5 14.600 12 21 12 21Z" />
+                    <circle cx="12" cy="9.500" r="2.500" /></svg
+                  >Lihat lokasi</a
+                ><a
+                  class="btn line"
+                  target="_blank"
+                  rel="noopener"
+                  href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Resepsi%20Pernikahan%20Alya%20%26%20Bayu&dates=20270130T120000Z/20270130T140000Z&location=Graha%20Paramita%20II%20Bintaro"
+                  >Simpan tanggal</a
+                >
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ RSVP & UCAPAN ============ -->
+      <section class="sc white lace" id="rsvp" style="--up: var(--beige)">
+        <div class="fl corner bl" data-set="low"></div>
+        <div class="fl corner tr" data-set="low"></div>
+        <div class="in">
+          <h2>Konfirmasi Kehadiran</h2>
+          <form id="f1" novalidate>
+            <div class="fld r left">
+              <label for="rn">Nama</label><input id="rn" name="nama" autocomplete="name" /><img
+                src="img/bl1.webp"
+                alt=""
+              />
+            </div>
+            <div class="fld r right">
+              <label for="rp">Nomor handphone</label
+              ><input id="rp" name="hp" type="tel" inputmode="tel" autocomplete="tel" placeholder="+62" /><img
+                src="img/bl2.webp"
+                alt=""
+              />
+            </div>
+            <div class="fld r left">
+              <label for="rj">Jumlah tamu</label
+              ><select id="rj">
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5</option>
+              </select>
+            </div>
+            <fieldset class="r right">
+              <legend>Kehadiran</legend>
+              <div class="pick">
+                <label><input type="radio" name="h" id="h1" value="Hadir" checked /><span>Hadir</span></label
+                ><label
+                  ><input type="radio" name="h" id="h2" value="Berhalangan hadir" /><span
+                    >Berhalangan hadir</span
+                  ></label
+                >
+              </div>
+            </fieldset>
+            <fieldset class="r left" id="evs">
+              <legend>Pilih acara</legend>
+              <div class="pick">
+                <label
+                  ><input type="radio" name="e" id="e1" value="Resepsi" checked /><span>Resepsi</span></label
+                ><label
+                  ><input type="radio" name="e" id="e2" value="Akad nikah" /><span
+                    >Akad nikah (keluarga)</span
+                  ></label
+                ><label
+                  ><input type="radio" name="e" id="e3" value="Akad nikah dan resepsi" /><span
+                    >Keduanya</span
+                  ></label
+                >
+              </div>
+            </fieldset>
+            <a class="btn r zoom" id="s1" href="https://wa.me/" target="_blank" rel="noopener"
+              >Kirim lewat WhatsApp</a
+            >
+            <p class="msg" id="m1" role="status"></p>
+          </form>
+        </div>
+      </section>
+      <section class="sc sand lace" id="ucap" style="--up: var(--white)">
+        <img class="shade" src="img/shade.webp" alt="" style="left: -200px; top: 60px" />
+        <div class="in">
+          <h2>Ucapan &amp; Doa</h2>
+          <form id="f2" class="r fold" novalidate>
+            <div class="fl" data-set="mini"></div>
+            <div class="fld">
+              <label for="un">Nama</label><input id="un" autocomplete="name" /><img
+                src="img/bl1.webp"
+                alt=""
+              />
+            </div>
+            <div class="fld">
+              <label for="ut">Ucapan</label><textarea id="ut" rows="4"></textarea
+              ><img src="img/bl2.webp" alt="" />
+            </div>
+            <a class="btn" id="s2" href="https://wa.me/" target="_blank" rel="noopener"
+              >Kirim ucapan lewat WhatsApp</a
+            >
+            <p class="msg" id="m2" role="status"></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- ============ TANDA KASIH ============ -->
+      <section class="sc beige lace" id="kasih" style="--up: var(--sand)">
+        <div class="fl corner tl" data-set="low"></div>
+        <div class="fl corner br" data-set="corner"></div>
+        <div class="in">
+          <h2>Tanda Kasih</h2>
+          <p class="r" style="max-width: 34em; margin: 20px auto 0">
+            Kehadiran dan doa-doa Anda sudah merupakan hadiah yang sangat berharga bagi kami. Jika Anda ingin
+            memberikan tanda kasih, Anda dapat melakukannya melalui pilihan-pilihan di bawah ini. Terima kasih
+            atas kasih sayang dan kebaikan Anda.
+          </p>
+          <div class="gifts">
+            <div class="r left">
+              <button class="env" id="env" aria-label="Buka atau tutup amplop rekening">
+                <span class="back"></span
+                ><span class="slip"><b>BCA</b><strong id="rek">4750181266</strong>A.N. FAUZAN</span
+                ><span class="front"></span><span class="flap"><i></i></span
+                ><img class="seal" src="img/segel-kecil.webp" alt="" />
+              </button>
+              <button class="btn cp" data-copy="rek">
+                <svg viewBox="0 0 24 24">
+                  <path class="pg" d="M9 9h11v11H9zM5 15H4V4h11v1" />
+                  <path class="ck" d="M5 13l5 5L20 7" /></svg
+                ><span>Salin nomor rekening</span>
+              </button>
+            </div>
+            <div class="r right">
+              <button class="gift" id="gift" aria-label="Buka kado">
+                <svg viewBox="0 0 190 190" aria-hidden="true">
+                  <ellipse cx="98" cy="176" rx="78" ry="8" fill="#43382a22" />
+                  <path fill="#f7efe2" d="M28 82H162V174H28Z" />
+                  <path fill="#e3d2b6" d="M118 82H162V174H118Z" />
+                  <path fill="#a97f4c" d="M84 82H106V174H84Z" />
+                  <path d="M28 82H162V90H28Z" fill="#43382a22" />
+                  <g class="lid">
+                    <path fill="#fffaf1" d="M20 60H170V84H20Z" />
+                    <path fill="#ead9bd" d="M120 60H170V84H120Z" />
+                    <path fill="#b98d58" d="M84 60H106V84H84Z" />
+                    <path
+                      fill="none"
+                      stroke="#b98d58"
+                      stroke-width="8"
+                      stroke-linejoin="round"
+                      d="M95 58C70 20 40 30 52 48 60 58 80 58 95 58 120 20 150 30 138 48 130 58 110 58 95 58Z"
+                    />
+                  </g></svg
+                ><img src="img/rose1.webp" alt="" />
+              </button>
+              <h3 style="margin: 0 0 6px; font-size: 20px">Alamat pengiriman hadiah</h3>
+              <p id="adr" style="max-width: 21em; margin: 0 auto 22px">
+                Jl. Puyuh Timur II, Blok EG3, No. 4, Sektor 5, Bintaro Jaya, Pondok Aren, Kota Tangerang
+                Selatan, Banten, 15222
+              </p>
+              <button class="btn cp" data-copy="adr">
+                <svg viewBox="0 0 24 24">
+                  <path class="pg" d="M9 9h11v11H9zM5 15H4V4h11v1" />
+                  <path class="ck" d="M5 13l5 5L20 7" /></svg
+                ><span>Salin alamat</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PENUTUP ============ -->
+      <section class="walk lace" style="--up: var(--beige)" id="akhir" data-p="pin">
+        <div class="pin">
+          <div class="stage">
+            <img src="img/scene.jpg" alt="" />
+            <div class="fl" data-set="arch"></div>
+          </div>
+          <div class="veil"></div>
+          <div class="say">
+            <img class="mono" src="img/logo.svg" width="1354" height="1635" alt="Logo AB" />
+            <p class="name">
+              <span>Alya</span><span style="font-size: 0.6em; line-height: 0.9">&amp;</span><span>Bayu</span>
+            </p>
+            <p>30 Januari 2027</p>
+          </div>
+          <p class="bye">We can't wait to see you<br />on our special day</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ TETAP DI LAYAR ============ -->
+    <div id="prog" aria-hidden="true"><i></i><img src="img/bl1.webp" alt="" /></div>
+    <button id="snd" aria-label="Musik" aria-pressed="false"><i></i><i></i><i></i></button>
+    <div id="toast" role="status"></div>
+    <canvas id="petals" aria-hidden="true"></canvas>
+
+    <script src="js/pengaturan.js"></script>
+    <script src="js/bantuan.js"></script>
+    <script src="js/bunga.js"></script>
+    <script src="js/teks.js"></script>
+    <script src="js/gulir.js"></script>
+    <script src="js/kelopak.js"></script>
+    <script src="js/hitung-mundur.js"></script>
+    <script src="js/musik.js"></script>
+    <script src="js/sampul.js"></script>
+    <script src="js/tombol.js"></script>
+    <script src="js/galeri.js"></script>
+    <script src="js/formulir.js"></script>
+    <script src="js/tanda-kasih.js"></script>
+  </body>
+</html>
