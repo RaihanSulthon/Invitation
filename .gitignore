@@ -1,0 +1,12 @@
+# Cache dan log Firebase
+.firebase/
+firebase-debug*.log
+
+# Rahasia: jangan pernah di-commit atau ditaruh di public/
+.env
+.env.*
+*service-account*.json
+*serviceAccount*.json
+*firebase-adminsdk*.json
+
+node_modules/

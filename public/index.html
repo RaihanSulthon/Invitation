@@ -22,7 +22,7 @@
     <link rel="stylesheet" href="css/penutup.css" />
     <link rel="stylesheet" href="css/tetap.css" />
     <script>
-      document.documentElement.classList.add('js');
+      document.documentElement.classList.add("js");
     </script>
   </head>
   <body>
@@ -46,8 +46,12 @@
           <svg viewBox="0 0 104 104">
             <defs>
               <image id="wax" href="img/segel.webp" width="104" height="104" />
-              <clipPath id="ha"><path d="M0 0H56L48 26 57 50 46 74 53 104H0Z" /></clipPath>
-              <clipPath id="hb"><path d="M104 0H56L48 26 57 50 46 74 53 104H104Z" /></clipPath>
+              <clipPath id="ha">
+                <path d="M0 0H56L48 26 57 50 46 74 53 104H0Z" />
+              </clipPath>
+              <clipPath id="hb">
+                <path d="M104 0H56L48 26 57 50 46 74 53 104H104Z" />
+              </clipPath>
             </defs>
             <g class="h1"><use href="#wax" clip-path="url(#ha)" /></g>
             <g class="h2"><use href="#wax" clip-path="url(#hb)" /></g>
@@ -56,9 +60,20 @@
         </button>
         <p class="hint">
           <svg viewBox="0 0 58 70" aria-hidden="true">
-            <path class="alas" pathLength="1" d="M52 74C18 76 0 44 16 25 24 17.5 34 23 30 31 26 38 14 31 17 20 20 11 34 8 51 12" />
-            <path pathLength="1" d="M52 74C18 76 0 44 16 25 24 17.5 34 23 30 31 26 38 14 31 17 20 20 11 34 8 51 12" />
-            <path class="ujung" pathLength="1" d="M42 2.500C45 7.500 48 10.500 53 12.300 48.500 14.500 44.500 17.500 42 22" />
+            <path
+              class="alas"
+              pathLength="1"
+              d="M52 74C18 76 0 44 16 25 24 17.5 34 23 30 31 26 38 14 31 17 20 20 11 34 8 51 12"
+            />
+            <path
+              pathLength="1"
+              d="M52 74C18 76 0 44 16 25 24 17.5 34 23 30 31 26 38 14 31 17 20 20 11 34 8 51 12"
+            />
+            <path
+              class="ujung"
+              pathLength="1"
+              d="M42 2.500C45 7.500 48 10.500 53 12.300 48.500 14.500 44.500 17.500 42 22"
+            />
           </svg>
           <span>Ketuk di sini</span>
         </p>
@@ -76,7 +91,9 @@
           <div class="say">
             <p class="r" style="--d: 0.2s">We're getting<br />married!</p>
             <h1 class="name pen" style="--d: 0.6s">
-              <span>Alya</span><span style="font-size: 0.6em; line-height: 0.9">&amp;</span><span>Bayu</span>
+              <span>Alya</span
+              ><span style="font-size: 0.6em; line-height: 0.9">&amp;</span
+              ><span>Bayu</span>
             </h1>
             <p class="r" style="--d: 1.5s">
               Meet us in<b>Banten,<br />Indonesia</b>
@@ -95,8 +112,10 @@
       <!-- ============ HITUNG MUNDUR ============ -->
       <section class="sc white" id="hitung" data-p="view">
         <div class="in">
-          <h2>Menghitung Hari</h2>
-          <p class="r" style="margin-top: 12px">Counting down the days&hellip;</p>
+          <h2>Menghitung hari</h2>
+          <p class="r" style="margin-top: 12px">
+            Counting down the days&hellip;
+          </p>
           <div class="wreath">
             <div class="fl" data-set="wreath"></div>
             <div class="big" id="cd" aria-hidden="true"></div>
@@ -125,15 +144,21 @@
       <!-- ============ AYAT ============ -->
       <section class="sc beige lace" id="ayat" style="--up: var(--white)">
         <div class="hold">
-          <img class="shade" src="img/shade.webp" alt="" style="left: -140px; top: -60px" />
+          <img
+            class="shade"
+            src="img/shade.webp"
+            alt=""
+            style="left: -140px; top: -60px"
+          />
           <div class="fl corner tr" data-set="low"></div>
           <div class="fl corner bl" data-set="low"></div>
           <div class="in">
             <blockquote id="verse">
-              Di antara tanda-tanda (kebesaran)-Nya ialah bahwa Dia menciptakan pasangan-pasangan untukmu dari
-              (jenis) dirimu sendiri agar kamu merasa tenteram kepadanya. Dia menjadikan di antaramu rasa
-              cinta dan kasih sayang. Sesungguhnya pada yang demikian itu benar-benar terdapat tanda-tanda
-              (kebesaran Allah) bagi kaum yang berpikir.
+              Di antara tanda-tanda (kebesaran)-Nya ialah bahwa Dia menciptakan
+              pasangan-pasangan untukmu dari (jenis) dirimu sendiri agar kamu
+              merasa tenteram kepadanya. Dia menjadikan di antaramu rasa cinta
+              dan kasih sayang. Sesungguhnya pada yang demikian itu benar-benar
+              terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir.
             </blockquote>
             <cite class="pen">Ar-Rum: 21</cite>
           </div>
@@ -147,7 +172,11 @@
           <div class="who">
             <div class="arch o" data-p="view">
               <div class="win">
-                <img src="img/groom.jpg" alt="Foto Bayu" style="object-position: 62% 50%" />
+                <img
+                  src="img/groom.jpg"
+                  alt="Foto Bayu"
+                  style="object-position: 62% 50%"
+                />
               </div>
               <div class="fl a" data-set="bouq"></div>
             </div>
@@ -155,14 +184,19 @@
               <p class="r">The groom</p>
               <h3 class="name pen">Bayu Septialdy Naratama Putra</h3>
               <p class="r" style="--d: 0.25s; margin-top: 10px">
-                Putra dari<br /><b>Bapak Rd. Moh. Aif Ernalaga</b><br />&amp; <b>Ibu Yuliana Tresnawati</b>
+                Putra dari<br /><b>Bapak Rd. Moh. Aif Ernalaga</b><br />&amp;
+                <b>Ibu Yuliana Tresnawati</b>
               </p>
             </div>
           </div>
           <div class="who flip">
             <div class="arch o" data-p="view">
               <div class="win">
-                <img src="img/bride.jpg" alt="Foto Alya" style="object-position: 58% 50%" />
+                <img
+                  src="img/bride.jpg"
+                  alt="Foto Alya"
+                  style="object-position: 58% 50%"
+                />
               </div>
               <div class="fl b" data-set="bouq"></div>
             </div>
@@ -170,7 +204,8 @@
               <p class="r">The bride</p>
               <h3 class="name pen">Alya Nabila Nur Fadiah</h3>
               <p class="r" style="--d: 0.25s; margin-top: 10px">
-                Putri dari<br /><b>Bapak Fauzan</b><br />&amp; <b>Ibu Endang Tri Siswanti Handayani</b>
+                Putri dari<br /><b>Bapak Fauzan</b><br />&amp;
+                <b>Ibu Endang Tri Siswanti Handayani</b>
               </p>
             </div>
           </div>
@@ -179,10 +214,20 @@
 
       <!-- ============ GALERI ============ -->
       <section class="sc sand lace" id="galeri" style="--up: var(--white)">
-        <img class="shade" src="img/shade.webp" alt="" style="right: -220px; top: -40px; opacity: 0.2" />
+        <img
+          class="shade"
+          src="img/shade.webp"
+          alt=""
+          style="right: -220px; top: -40px; opacity: 0.2"
+        />
         <div class="in" style="max-width: none">
           <h2>Galeri</h2>
-          <div class="rail r blur" id="rail" tabindex="0" aria-label="Galeri foto">
+          <div
+            class="rail r blur"
+            id="rail"
+            tabindex="0"
+            aria-label="Galeri foto"
+          >
             <button>
               <img
                 src="img/p01.webp"
@@ -350,7 +395,12 @@
         <div class="gnav">
           <button class="btn" id="bp" aria-label="Foto sebelumnya">
             <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg></button
-          ><button class="btn" id="shutbox" style="width: auto; padding: 10px 26px">Tutup</button
+          ><button
+            class="btn"
+            id="shutbox"
+            style="width: auto; padding: 10px 26px"
+          >
+            Tutup</button
           ><button class="btn" id="bn" aria-label="Foto berikutnya">
             <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg>
           </button>
@@ -361,10 +411,18 @@
       <section class="sc beige lace" id="acara" style="--up: var(--sand)">
         <div class="fl corner tr" data-set="corner"></div>
         <div class="in">
-          <h2>Rangkaian Acara</h2>
+          <h2>Rangkaian acara</h2>
           <div class="path" id="path" data-p="read">
-            <svg class="vine" viewBox="0 0 64 600" preserveAspectRatio="none" aria-hidden="true">
-              <path pathLength="1" d="M32 0C70 60-10 110 30 170S62 270 32 320-6 420 34 480 50 560 32 600" />
+            <svg
+              class="vine"
+              viewBox="0 0 64 600"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path
+                pathLength="1"
+                d="M32 0C70 60-10 110 30 170S62 270 32 320-6 420 34 480 50 560 32 600"
+              />
             </svg>
             <article class="ev r fold">
               <h3>Akad nikah</h3>
@@ -372,11 +430,20 @@
               <p style="margin-top: 14px">Sabtu, 30 Januari 2027</p>
               <p class="jam">15.00 – 17.00 WIB</p>
               <b>Graha Paramita II Bintaro</b>
-              <p>PPG5+9QG, Pondok Pucung, Pondok Aren, South Tangerang City, Banten 15229, Indonesia</p>
+              <p>
+                PPG5+9QG, Pondok Pucung, Pondok Aren, South Tangerang City,
+                Banten 15229, Indonesia
+              </p>
               <div class="acts">
-                <a class="btn" target="_blank" rel="noopener" href="https://maps.app.goo.gl/Hh2kg4vAgJ1q6HUs8"
+                <a
+                  class="btn"
+                  target="_blank"
+                  rel="noopener"
+                  href="https://maps.app.goo.gl/Hh2kg4vAgJ1q6HUs8"
                   ><svg class="pinik" viewBox="0 0 24 24">
-                    <path d="M12 21s7-6.4 7-11.5A7 7 0 0 0 5 9.500C5 14.600 12 21 12 21Z" />
+                    <path
+                      d="M12 21s7-6.4 7-11.5A7 7 0 0 0 5 9.500C5 14.600 12 21 12 21Z"
+                    />
                     <circle cx="12" cy="9.500" r="2.500" /></svg
                   >Lihat lokasi</a
                 ><a
@@ -393,11 +460,20 @@
               <p style="margin-top: 14px">Sabtu, 30 Januari 2027</p>
               <p class="jam">19.00 – 21.00 WIB</p>
               <b>Graha Paramita II Bintaro</b>
-              <p>PPG5+9QG, Pondok Pucung, Pondok Aren, South Tangerang City, Banten 15229, Indonesia</p>
+              <p>
+                PPG5+9QG, Pondok Pucung, Pondok Aren, South Tangerang City,
+                Banten 15229, Indonesia
+              </p>
               <div class="acts">
-                <a class="btn" target="_blank" rel="noopener" href="https://maps.app.goo.gl/Hh2kg4vAgJ1q6HUs8"
+                <a
+                  class="btn"
+                  target="_blank"
+                  rel="noopener"
+                  href="https://maps.app.goo.gl/Hh2kg4vAgJ1q6HUs8"
                   ><svg class="pinik" viewBox="0 0 24 24">
-                    <path d="M12 21s7-6.4 7-11.5A7 7 0 0 0 5 9.500C5 14.600 12 21 12 21Z" />
+                    <path
+                      d="M12 21s7-6.4 7-11.5A7 7 0 0 0 5 9.500C5 14.600 12 21 12 21Z"
+                    />
                     <circle cx="12" cy="9.500" r="2.500" /></svg
                   >Lihat lokasi</a
                 ><a
@@ -418,20 +494,25 @@
         <div class="fl corner bl" data-set="low"></div>
         <div class="fl corner tr" data-set="low"></div>
         <div class="in">
-          <h2>Konfirmasi Kehadiran</h2>
+          <h2>Konfirmasi kehadiran</h2>
           <form id="f1" novalidate>
             <div class="fld r left">
-              <label for="rn">Nama</label><input id="rn" name="nama" autocomplete="name" /><img
+              <label for="rn">Nama</label
+              ><input id="rn" name="nama" autocomplete="name" /><img
                 src="img/bl1.webp"
                 alt=""
               />
             </div>
             <div class="fld r right">
               <label for="rp">Nomor handphone</label
-              ><input id="rp" name="hp" type="tel" inputmode="tel" autocomplete="tel" placeholder="+62" /><img
-                src="img/bl2.webp"
-                alt=""
-              />
+              ><input
+                id="rp"
+                name="hp"
+                type="tel"
+                inputmode="tel"
+                autocomplete="tel"
+                placeholder="+62"
+              /><img src="img/bl2.webp" alt="" />
             </div>
             <div class="fld r left">
               <label for="rj">Jumlah tamu</label
@@ -446,11 +527,21 @@
             <fieldset class="r right">
               <legend>Kehadiran</legend>
               <div class="pick">
-                <label><input type="radio" name="h" id="h1" value="Hadir" checked /><span>Hadir</span></label
+                <label
+                  ><input
+                    type="radio"
+                    name="h"
+                    id="h1"
+                    value="Hadir"
+                    checked
+                  /><span>Hadir</span></label
                 ><label
-                  ><input type="radio" name="h" id="h2" value="Berhalangan hadir" /><span
-                    >Berhalangan hadir</span
-                  ></label
+                  ><input
+                    type="radio"
+                    name="h"
+                    id="h2"
+                    value="Berhalangan hadir"
+                  /><span>Berhalangan hadir</span></label
                 >
               </div>
             </fieldset>
@@ -458,19 +549,36 @@
               <legend>Pilih acara</legend>
               <div class="pick">
                 <label
-                  ><input type="radio" name="e" id="e1" value="Resepsi" checked /><span>Resepsi</span></label
+                  ><input
+                    type="radio"
+                    name="e"
+                    id="e1"
+                    value="Resepsi"
+                    checked
+                  /><span>Resepsi</span></label
                 ><label
-                  ><input type="radio" name="e" id="e2" value="Akad nikah" /><span
-                    >Akad nikah (keluarga)</span
-                  ></label
+                  ><input
+                    type="radio"
+                    name="e"
+                    id="e2"
+                    value="Akad nikah"
+                  /><span>Akad nikah (keluarga)</span></label
                 ><label
-                  ><input type="radio" name="e" id="e3" value="Akad nikah dan resepsi" /><span
-                    >Keduanya</span
-                  ></label
+                  ><input
+                    type="radio"
+                    name="e"
+                    id="e3"
+                    value="Akad nikah dan resepsi"
+                  /><span>Keduanya</span></label
                 >
               </div>
             </fieldset>
-            <a class="btn r zoom" id="s1" href="https://wa.me/" target="_blank" rel="noopener"
+            <a
+              class="btn r zoom"
+              id="s1"
+              href="https://wa.me/"
+              target="_blank"
+              rel="noopener"
               >Kirim lewat WhatsApp</a
             >
             <p class="msg" id="m1" role="status"></p>
@@ -478,22 +586,34 @@
         </div>
       </section>
       <section class="sc sand lace" id="ucap" style="--up: var(--white)">
-        <img class="shade" src="img/shade.webp" alt="" style="left: -200px; top: 60px" />
+        <img
+          class="shade"
+          src="img/shade.webp"
+          alt=""
+          style="left: -200px; top: 60px"
+        />
         <div class="in">
-          <h2>Ucapan &amp; Doa</h2>
+          <h2>Ucapan &amp; doa</h2>
           <form id="f2" class="r fold" novalidate>
             <div class="fl" data-set="mini"></div>
             <div class="fld">
-              <label for="un">Nama</label><input id="un" autocomplete="name" /><img
+              <label for="un">Nama</label
+              ><input id="un" autocomplete="name" /><img
                 src="img/bl1.webp"
                 alt=""
               />
             </div>
             <div class="fld">
-              <label for="ut">Ucapan</label><textarea id="ut" rows="4"></textarea
+              <label for="ut">Ucapan</label
+              ><textarea id="ut" rows="4"></textarea
               ><img src="img/bl2.webp" alt="" />
             </div>
-            <a class="btn" id="s2" href="https://wa.me/" target="_blank" rel="noopener"
+            <a
+              class="btn"
+              id="s2"
+              href="https://wa.me/"
+              target="_blank"
+              rel="noopener"
               >Kirim ucapan lewat WhatsApp</a
             >
             <p class="msg" id="m2" role="status"></p>
@@ -506,17 +626,24 @@
         <div class="fl corner tl" data-set="low"></div>
         <div class="fl corner br" data-set="corner"></div>
         <div class="in">
-          <h2>Tanda Kasih</h2>
+          <h2>Tanda kasih</h2>
           <p class="r" style="max-width: 34em; margin: 20px auto 0">
-            Kehadiran dan doa-doa Anda sudah merupakan hadiah yang sangat berharga bagi kami. Jika Anda ingin
-            memberikan tanda kasih, Anda dapat melakukannya melalui pilihan-pilihan di bawah ini. Terima kasih
-            atas kasih sayang dan kebaikan Anda.
+            Kehadiran dan doa-doa Anda sudah merupakan hadiah yang sangat
+            berharga bagi kami. Jika Anda ingin memberikan tanda kasih, Anda
+            dapat melakukannya melalui pilihan-pilihan di bawah ini. Terima
+            kasih atas kasih sayang dan kebaikan Anda.
           </p>
           <div class="gifts">
             <div class="r left">
-              <button class="env" id="env" aria-label="Buka atau tutup amplop rekening">
+              <button
+                class="env"
+                id="env"
+                aria-label="Buka atau tutup amplop rekening"
+              >
                 <span class="back"></span
-                ><span class="slip"><b>BCA</b><strong id="rek">4750181266</strong>A.N. FAUZAN</span
+                ><span class="slip"
+                  ><b>BCA</b><strong id="rek">4750181266</strong>A.N.
+                  FAUZAN</span
                 ><span class="front"></span><span class="flap"><i></i></span
                 ><img class="seal" src="img/segel-kecil.webp" alt="" />
               </button>
@@ -549,10 +676,12 @@
                   </g></svg
                 ><img src="img/rose1.webp" alt="" />
               </button>
-              <h3 style="margin: 0 0 6px; font-size: 20px">Alamat pengiriman hadiah</h3>
+              <h3 style="margin: 0 0 6px; font-size: 20px">
+                Alamat pengiriman hadiah
+              </h3>
               <p id="adr" style="max-width: 21em; margin: 0 auto 22px">
-                Jl. Puyuh Timur II, Blok EG3, No. 4, Sektor 5, Bintaro Jaya, Pondok Aren, Kota Tangerang
-                Selatan, Banten, 15222
+                Jl. Puyuh Timur II, Blok EG3, No. 4, Sektor 5, Bintaro Jaya,
+                Pondok Aren, Kota Tangerang Selatan, Banten, 15222
               </p>
               <button class="btn cp" data-copy="adr">
                 <svg viewBox="0 0 24 24">
@@ -566,7 +695,12 @@
       </section>
 
       <!-- ============ PENUTUP ============ -->
-      <section class="walk lace" style="--up: var(--beige)" id="akhir" data-p="pin">
+      <section
+        class="walk lace"
+        style="--up: var(--beige)"
+        id="akhir"
+        data-p="pin"
+      >
         <div class="pin">
           <div class="stage">
             <img src="img/scene.jpg" alt="" />
@@ -574,9 +708,17 @@
           </div>
           <div class="veil"></div>
           <div class="say">
-            <img class="mono" src="img/logo.svg" width="1354" height="1635" alt="Logo AB" />
+            <img
+              class="mono"
+              src="img/logo.svg"
+              width="1354"
+              height="1635"
+              alt="Logo AB"
+            />
             <p class="name">
-              <span>Alya</span><span style="font-size: 0.6em; line-height: 0.9">&amp;</span><span>Bayu</span>
+              <span>Alya</span
+              ><span style="font-size: 0.6em; line-height: 0.9">&amp;</span
+              ><span>Bayu</span>
             </p>
             <p>30 Januari 2027</p>
           </div>
@@ -586,8 +728,12 @@
     </main>
 
     <!-- ============ TETAP DI LAYAR ============ -->
-    <div id="prog" aria-hidden="true"><i></i><img src="img/bl1.webp" alt="" /></div>
-    <button id="snd" aria-label="Musik" aria-pressed="false"><i></i><i></i><i></i></button>
+    <div id="prog" aria-hidden="true">
+      <i></i><img src="img/bl1.webp" alt="" />
+    </div>
+    <button id="snd" aria-label="Musik" aria-pressed="false">
+      <i></i><i></i><i></i>
+    </button>
     <div id="toast" role="status"></div>
     <canvas id="petals" aria-hidden="true"></canvas>
 
