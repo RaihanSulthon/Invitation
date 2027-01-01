@@ -1,18 +1,21 @@
 # Undangan Alya & Bayu
 
-Website undangan satu halaman. HTML, CSS, dan JavaScript biasa, tanpa framework dan tanpa `npm install`.
+Website undangan satu halaman. Dibuat dengan React, Tailwind CSS v4, dan Vite.
 
 ## Menjalankan di VS Code
 
-1. Ekstrak zip, lalu buka folder `undangan-alya-bayu` lewat **File > Open Folder**.
-2. Pasang ekstensi **Live Server** (Ritwick Dey). VS Code akan menyarankannya.
-3. Klik kanan `public/index.html` > **Open with Live Server**.
+Perlu [Node.js](https://nodejs.org) versi 22.12 ke atas.
 
-Tanpa ekstensi: klik dua kali `public/index.html`, atau jalankan `python -m http.server 5500` di folder `public` lalu buka `http://localhost:5500`.
+```
+npm install
+npm run dev
+```
+
+Buka alamat yang muncul di terminal (biasanya `http://localhost:5173`). Perubahan kode langsung terlihat.
+
+Untuk memeriksa hasil akhirnya: `npm run build`, lalu `npm run preview`.
 
 ## Deploy ke Firebase Hosting
-
-Hanya isi folder `public/` yang diunggah, dan semuanya bisa dibuka siapa pun. Jangan menaruh password atau kunci rahasia di sana.
 
 ```
 npm install -g firebase-tools
@@ -20,36 +23,45 @@ firebase login
 firebase deploy --only hosting --project ID_PROYEK
 ```
 
+`firebase deploy` menjalankan `npm run build` lebih dulu, lalu mengunggah isi folder `dist/`. Semua isi `dist/` bisa dibuka siapa pun, termasuk isi `public/` dan kode di `src/`. Jangan menaruh password atau kunci rahasia di sana.
+
 `firebase.json` sudah tersedia, jadi `firebase init` tidak perlu dijalankan.
 
 ## Yang sering diubah
 
-Semua path di bawah ini ada di dalam folder `public/`.
-
 | Mau mengubah | Buka file |
 | --- | --- |
-| Nomor WhatsApp penerima RSVP dan ucapan | `js/pengaturan.js`, isi `WA`, contoh `'6281234567890'` |
-| Tanggal hitung mundur | `js/pengaturan.js`, `DAY` |
-| Nama, orang tua, jadwal, rekening, alamat | `index.html` |
-| Link "Simpan tanggal" (Google Calendar) | `index.html`, bagian `ACARA`; jamnya ditulis dalam UTC (WIB dikurangi 7 jam) |
-| Foto galeri | ganti `img/p01.webp` sampai `img/p15.webp` |
-| Foto mempelai | ganti `img/groom.jpg` dan `img/bride.jpg` |
-| Warna | `css/base.css`, bagian `:root` |
-| Melodi musik | `js/musik.js` |
+| Nomor WhatsApp penerima RSVP dan ucapan | `src/pengaturan.js`, isi `WA`, contoh `'6281234567890'` |
+| Tanggal hitung mundur | `src/pengaturan.js`, `DAY` |
+| Nama di sampul | `src/bagian/Sampul.jsx` |
+| Nama di pembuka dan penutup | `src/komponen/Panggung.jsx`, `NamaBerdua` |
+| Nama lengkap dan orang tua | `src/bagian/Mempelai.jsx` |
+| Jadwal, lokasi, dan link "Simpan tanggal" | `src/bagian/Acara.jsx`; jam di link Google Calendar ditulis dalam UTC (WIB dikurangi 7 jam) |
+| Rekening dan alamat hadiah | `src/bagian/TandaKasih.jsx` |
+| Judul tab dan deskripsi | `index.html` |
+| Foto galeri | ganti `public/img/p01.webp` sampai `p15.webp`; keterangannya di `src/data/galeri.js` |
+| Foto mempelai | ganti `public/img/groom.jpg` dan `public/img/bride.jpg` |
+| Warna dan font | `src/index.css`, bagian `@theme` |
+| Susunan bunga | `src/data/bunga.js` |
+| Melodi musik | `src/lib/musik.js` |
 
-`object-position` pada tiap foto galeri mengatur bagian foto yang terlihat di dalam bingkai.
+`posisi` pada tiap foto galeri mengatur bagian foto yang terlihat di dalam bingkai.
 
 ## Struktur
 
-Semua file situs ada di dalam `public/`:
+- `index.html`: kerangka halaman
+- `src/App.jsx`: urutan semua bagian
+- `src/bagian/`: satu file per bagian halaman
+- `src/komponen/`: bagian kecil yang dipakai berulang (tombol, judul, bunga, isian)
+- `src/lib/`: mesin gulir, kelopak, dan musik
+- `src/data/`: data galeri dan susunan bunga
+- `src/index.css`: warna, font, `@keyframes`, dan sedikit CSS manual
+- `public/`: foto, font, dan `404.html`; disalin apa adanya ke `dist/`
 
-- `index.html`: isi semua bagian, berurutan dari atas ke bawah
-- `css/`: satu file per bagian, `base.css` untuk gaya umum
-- `js/`: satu file per fitur. **Urutan `<script>` di `index.html` jangan ditukar**, karena file di bawah memakai fungsi dari file di atasnya
-- `img/`: foto, bunga, dan latar gapura
-- `font/`: Imperial Script, Italiana, dan Alegreya Sans (lisensi SIL Open Font License)
+Gaya ditulis sebagai kelas Tailwind di file `.jsx`. Preflight (reset bawaan Tailwind) sengaja tidak dipakai supaya tampilannya tidak berubah, dan satu satuan jarak Tailwind sama dengan 4px.
 
 ## Catatan
 
 - RSVP dan ucapan dikirim sebagai pesan WhatsApp, belum disimpan ke database.
 - Nomor rekening dan alamat rumah terlihat oleh siapa pun yang membuka situs.
+- Font: Imperial Script, Italiana, dan Alegreya Sans (lisensi SIL Open Font License).

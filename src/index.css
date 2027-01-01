@@ -1,0 +1,268 @@
+/*
+  Hampir semua gaya ditulis sebagai kelas Tailwind di file .jsx.
+  CSS manual di sini hanya untuk yang tidak bisa (atau tidak wajar) ditulis sebagai kelas:
+  font, warna, @keyframes, aturan dasar elemen, dan mask goresan pena.
+
+  Preflight (reset bawaan Tailwind) sengaja tidak dipakai, karena akan mengubah
+  ukuran dan jarak bawaan browser yang menjadi dasar desain ini.
+*/
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+/* ---------- Font ---------- */
+@font-face {
+  font-family: Imperial;
+  src: url(/font/imperial-script-latin-400-normal.woff2);
+  font-display: swap;
+}
+@font-face {
+  font-family: Italiana;
+  src: url(/font/italiana-latin-400-normal.woff2);
+  font-display: swap;
+}
+@font-face {
+  font-family: Alegreya;
+  src: url(/font/alegreya-sans-latin-400-normal.woff2);
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Alegreya;
+  src: url(/font/alegreya-sans-latin-500-normal.woff2);
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: Alegreya;
+  src: url(/font/alegreya-sans-latin-700-normal.woff2);
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* ---------- Warna, font, tempo ---------- */
+/* Ide: berjalan masuk lewat gapura bunga. Putih & beige; hijau hanya untuk daun; aksen madu untuk segel. */
+@theme static {
+  --color-ivory: #fffdf9;
+  --color-beige: #eee2d0;
+  --color-sand: #dfceb5;
+  --color-ink: #43382a;
+  --color-soft: #6d5e49;
+  --color-leaf: #55623f;
+  --color-honey: #a97f4c;
+
+  --font-imperial: Imperial, 'Snell Roundhand', cursive;
+  --font-italiana: Italiana, Georgia, serif;
+  --font-alegreya: Alegreya, 'Trebuchet MS', sans-serif;
+
+  --ease-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.3, 1.5, 0.5, 1);
+
+  /* desain aslinya dalam px: p-5 = 20px, apa pun ukuran font bawaan browser */
+  --spacing: 4px;
+}
+
+/* ---------- Dasar elemen ---------- */
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  * {
+    box-sizing: border-box;
+    min-width: 0;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  p {
+    margin: 0;
+    text-wrap: pretty;
+  }
+  img {
+    display: block;
+    max-width: 100%;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-honey);
+    outline-offset: 3px;
+  }
+}
+
+/* ---------- Tulisan tangan: tersingkap seperti digores pena ---------- */
+@utility pena {
+  padding-inline: 0.35em;
+  margin-inline: -0.35em;
+  -webkit-mask: linear-gradient(100deg, #000 45%, transparent 55%) 100% 0/230% 100%;
+  mask: linear-gradient(100deg, #000 45%, transparent 55%) 100% 0/230% 100%;
+  transition:
+    -webkit-mask-position 2.1s ease-out var(--d, 0.1s),
+    mask-position 2.1s ease-out var(--d, 0.1s);
+  &[data-go] {
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+  }
+}
+/* versi ayat: mengikuti data-baca milik bagiannya, bukan gulir */
+@utility pena-ayat {
+  padding-inline: 0.35em;
+  margin-inline: -0.35em;
+  -webkit-mask: linear-gradient(100deg, #000 45%, transparent 55%) 100% 0/230% 100%;
+  mask: linear-gradient(100deg, #000 45%, transparent 55%) 100% 0/230% 100%;
+  [data-baca] & {
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+    transition:
+      -webkit-mask-position 1.3s ease-out 3.2s,
+      mask-position 1.3s ease-out 3.2s;
+  }
+}
+
+/* panah pada pilihan jumlah tamu */
+@utility panah-pilihan {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2343382a' stroke-width='1.700'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")
+    right 2px center/22px no-repeat;
+}
+
+/* ---------- Gerak ---------- */
+/* riak saat tombol ditekan */
+@keyframes rip {
+  to {
+    transform: translate(-50%, -50%) scale(24);
+    opacity: 0;
+  }
+}
+/* bunga berayun */
+@keyframes sway {
+  from {
+    transform: rotate(-2.6deg);
+  }
+  to {
+    transform: rotate(2.6deg);
+  }
+}
+/* bayangan daun */
+@keyframes shade {
+  from {
+    transform: rotate(-3deg) translateX(-14px);
+  }
+  to {
+    transform: rotate(4deg) translateX(20px);
+  }
+}
+/* kartu sampul masuk */
+@keyframes cardin {
+  from {
+    opacity: 0;
+    transform: translateY(70px) rotate(-3deg);
+  }
+}
+/* segel berdenyut */
+@keyframes beat {
+  50% {
+    transform: scale(1.07) rotate(3deg);
+  }
+}
+/* panah goresan pena: ditulis sekali, lalu bergerak pelan ke arah segel */
+@keyframes gores {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  1% {
+    opacity: 1;
+  }
+}
+@keyframes tunjuk {
+  50% {
+    transform: translate(7px, -4px);
+  }
+}
+/* petunjuk gulir */
+@keyframes drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+/* pin lokasi melompat */
+@keyframes hop {
+  0%,
+  60%,
+  100% {
+    transform: none;
+  }
+  30% {
+    transform: translateY(-6px);
+  }
+}
+/* isian yang belum lengkap */
+@keyframes shake {
+  25% {
+    transform: translateX(-9px);
+  }
+  50% {
+    transform: translateX(8px);
+  }
+  75% {
+    transform: translateX(-5px);
+  }
+}
+/* tombol kirim terbang */
+@keyframes fly {
+  40% {
+    transform: translate(8px, -8px) rotate(-8deg);
+  }
+  41% {
+    opacity: 1;
+  }
+  70% {
+    transform: translate(140px, -60px) rotate(12deg);
+    opacity: 0;
+  }
+  71% {
+    transform: translate(-60px, 20px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* kado bergoyang */
+@keyframes wig {
+  0%,
+  72%,
+  100% {
+    transform: none;
+  }
+  78% {
+    transform: rotate(-4deg);
+  }
+  84% {
+    transform: rotate(4deg);
+  }
+  90% {
+    transform: rotate(-2deg);
+  }
+}
+/* tombol musik */
+@keyframes eq {
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
