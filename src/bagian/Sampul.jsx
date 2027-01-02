@@ -57,8 +57,8 @@ export default function Sampul({ onBuka, onMasuk }) {
         )}
       >
         <div className={cx(PANEL, 'right-0 rounded-tl-[180px] border-r-0')} />
-        <BungaSudut mekar sudut="tl" jenis="corner" lebar="w-[min(56vw,400px)]" />
-        <BungaSudut mekar sudut="bl" jenis="low" lebar="w-[min(56vw,400px)]" />
+        <BungaSudut mekar lapis="z-1" sudut="tl" jenis="corner" lebar="w-[min(56vw,400px)]" />
+        <BungaSudut mekar lapis="z-1" sudut="bl" jenis="low" lebar="w-[min(56vw,400px)]" />
       </div>
       <div
         className={cx(
@@ -68,8 +68,8 @@ export default function Sampul({ onBuka, onMasuk }) {
         )}
       >
         <div className={cx(PANEL, 'left-0 rounded-tr-[180px] border-l-0')} />
-        <BungaSudut mekar sudut="tr" jenis="low" lebar="w-[min(56vw,400px)]" />
-        <BungaSudut mekar sudut="br" jenis="corner" lebar="w-[min(56vw,400px)]" />
+        <BungaSudut mekar lapis="z-1" sudut="tr" jenis="low" lebar="w-[min(56vw,400px)]" />
+        <BungaSudut mekar lapis="z-1" sudut="br" jenis="corner" lebar="w-[min(56vw,400px)]" />
       </div>
 
       {/* naik 40px: di bawah kartu ada segel, panah, dan petunjuk.

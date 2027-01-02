@@ -28,9 +28,17 @@ export default function Rsvp() {
   };
 
   return (
-    <Bagian id="rsvp" warna="ivory" renda="sand" atas="bunga" bawah="bunga">
-      <BungaSudut sudut="bl" jenis="low" />
-      <BungaSudut sudut="tr" jenis="low" />
+    /* di tablet, ruang atas-bawah ditambah supaya daun tidak menyentuh judul dan tombol */
+    <Bagian
+      id="rsvp"
+      warna="ivory"
+      renda="sand"
+      atas="bunga"
+      bawah="bunga"
+      className="min-[500px]:max-[1024px]:pt-[min(40vw,295px)] min-[500px]:max-[1024px]:pb-[275px]"
+    >
+      <BungaSudut sudut="br" jenis="low" />
+      <BungaSudut sudut="tl" jenis="low" />
       <Isi>
         <Judul>Konfirmasi kehadiran</Judul>
         <form

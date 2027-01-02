@@ -30,7 +30,8 @@ export default function Bagian({
   return (
     <section
       className={cx(
-        'relative overflow-clip text-center',
+        /* hanya sisi kiri-kanan yang dipotong: bunga di sudut boleh melewati batas atas-bawah */
+        'relative overflow-x-clip text-center',
         WARNA[warna],
         renda && RENDA,
         RENDA_DARI[renda],
@@ -48,17 +49,19 @@ export function Isi({ lebar = 'max-w-[1040px]', ...sisa }) {
   return <div className={cx('relative z-2 m-auto', lebar)} {...sisa} />;
 }
 
-/* bayangan daun yang bergerak pelan */
+/* bayangan daun yang bergerak pelan; tidak boleh keluar dari bagiannya */
 export function Bayangan({ className, redup = 'opacity-17' }) {
   return (
-    <img
-      className={cx(
-        'pointer-events-none absolute z-0 w-[max(720px,70vw)] max-w-none animate-[shade_9s_ease-in-out_infinite_alternate]',
-        redup,
-        className,
-      )}
-      src="img/shade.webp"
-      alt=""
-    />
+    <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+      <img
+        className={cx(
+          'absolute w-[max(720px,70vw)] max-w-none animate-[shade_9s_ease-in-out_infinite_alternate]',
+          redup,
+          className,
+        )}
+        src="img/shade.webp"
+        alt=""
+      />
+    </div>
   );
 }

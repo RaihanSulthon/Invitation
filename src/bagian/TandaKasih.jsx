@@ -235,9 +235,21 @@ export default function TandaKasih({ toast }) {
   const alamat = useRef(null);
 
   return (
-    <Bagian id="kasih" warna="sand" renda="beige" atas="bunga" bawah="bunga">
+    /* jarak tambahan dan bunga kanan bawah yang lebih kecil di layar sedang: supaya daun tidak menyentuh tulisan */
+    <Bagian
+      id="kasih"
+      warna="sand"
+      renda="beige"
+      atas="bunga"
+      bawah="bunga"
+      className="max-[820px]:pb-[clamp(190px,52vw,260px)] min-[700px]:max-[1024px]:pt-[225px] min-[820px]:max-[1440px]:pb-[300px]"
+    >
       <BungaSudut sudut="tl" jenis="low" />
-      <BungaSudut sudut="br" jenis="corner" />
+      <BungaSudut
+        sudut="br"
+        jenis="corner"
+        lebar="w-[min(48vw,380px)] min-[820px]:max-[1440px]:w-[280px]"
+      />
       <Isi>
         <Judul>Tanda kasih</Judul>
         <Muncul as="p" className="mx-auto mt-5 mb-0 max-w-[34em] text-balance">

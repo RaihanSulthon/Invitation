@@ -43,7 +43,7 @@ firebase deploy --only hosting --project ID_PROYEK
 | Foto mempelai | ganti `public/img/groom.jpg` dan `public/img/bride.jpg` |
 | Warna dan font | `src/index.css`, bagian `@theme` |
 | Susunan bunga | `src/data/bunga.js` |
-| Melodi musik | `src/lib/musik.js` |
+| Lagu | taruh filenya di `public/musik/`, lalu isi `LAGU` di `src/pengaturan.js`, contoh `'musik/lagu.mp3'`; bila kosong, dipakai melodi bawaan di `src/lib/musik.js` |
 
 `posisi` pada tiap foto galeri mengatur bagian foto yang terlihat di dalam bingkai.
 

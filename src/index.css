@@ -112,8 +112,8 @@
     -webkit-mask-position: 0 0;
     mask-position: 0 0;
     transition:
-      -webkit-mask-position 1.3s ease-out 3.2s,
-      mask-position 1.3s ease-out 3.2s;
+      -webkit-mask-position 1s ease-out 1.5s,
+      mask-position 1s ease-out 1.5s;
   }
 }
 

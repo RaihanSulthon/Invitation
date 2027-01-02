@@ -111,8 +111,15 @@ function KartuAcara({ nama, catatan, jam, kalender }) {
 /* Akad nikah dan resepsi. Jam di tautan kalender ditulis dalam UTC (WIB dikurangi 7 jam). */
 export default function Acara() {
   return (
-    <Bagian id="acara" warna="beige" renda="sand" atas="bunga">
-      <BungaSudut sudut="tr" jenis="corner" />
+    /* di tablet, ruang atas-bawah ditambah supaya daun tidak menyentuh judul dan kartu */
+    <Bagian
+      id="acara"
+      warna="beige"
+      renda="sand"
+      atas="bunga"
+      className="min-[500px]:max-[1024px]:pt-[min(40vw,285px)] min-[500px]:max-[1024px]:pb-[125px]"
+    >
+      <BungaSudut sudut="tr" jenis="corner" lebar="w-[min(40vw,290px)]" />
       <Isi>
         <Judul>Rangkaian acara</Judul>
         <div

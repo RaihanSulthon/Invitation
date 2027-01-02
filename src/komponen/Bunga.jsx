@@ -52,13 +52,13 @@ export default function Bunga({ jenis, mekar = false, lapis = 'z-1', className }
   );
 }
 
-/* Rangkaian di sudut bagian */
+/* Rangkaian di sudut bagian. z-4: di atas renda (z-3), supaya tidak terpotong di batas antarbagian */
 const SUDUT = {
   tl: 'top-0 left-0',
   tr: 'top-0 right-0 transform-[scaleX(-1)]',
   bl: 'bottom-0 left-0 transform-[scaleY(-1)]',
   br: 'right-0 bottom-0 transform-[scale(-1)]',
 };
-export function BungaSudut({ sudut, lebar = 'w-[min(48vw,380px)]', ...sisa }) {
-  return <Bunga className={cx('aspect-square', lebar, SUDUT[sudut])} {...sisa} />;
+export function BungaSudut({ sudut, lebar = 'w-[min(48vw,380px)]', lapis = 'z-4', ...sisa }) {
+  return <Bunga lapis={lapis} className={cx('aspect-square', lebar, SUDUT[sudut])} {...sisa} />;
 }

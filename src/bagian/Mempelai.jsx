@@ -24,7 +24,7 @@ function Profil({ foto, alt, posisi, peran, nama, anak, ayah, ibu, balik }) {
   return (
     <div
       className={cx(
-        'grid items-center gap-8.5 min-[820px]:grid-cols-[1fr_1fr]',
+        'grid items-center gap-8.5 max-[820px]:gap-[clamp(50px,12.5vw,64px)] min-[820px]:grid-cols-[1fr_1fr]',
         balik ? 'mt-27.5' : 'mt-16',
       )}
     >
@@ -86,17 +86,6 @@ export default function Mempelai() {
       <Isi>
         <Judul>Kedua Mempelai</Judul>
         <Profil
-          foto="img/groom.jpg"
-          alt="Foto Bayu"
-          posisi="62% 50%"
-          peran="The groom"
-          nama="Bayu Septialdy Naratama Putra"
-          anak="Putra"
-          ayah="Bapak Rd. Moh. Aif Ernalaga"
-          ibu="Ibu Yuliana Tresnawati"
-        />
-        <Profil
-          balik
           foto="img/bride.jpg"
           alt="Foto Alya"
           posisi="58% 50%"
@@ -105,6 +94,17 @@ export default function Mempelai() {
           anak="Putri"
           ayah="Bapak Fauzan"
           ibu="Ibu Endang Tri Siswanti Handayani"
+        />
+        <Profil
+          balik
+          foto="img/groom.jpg"
+          alt="Foto Bayu"
+          posisi="62% 50%"
+          peran="The groom"
+          nama="Bayu Septialdy Naratama Putra"
+          anak="Putra"
+          ayah="Bapak Rd. Moh. Aif Ernalaga"
+          ibu="Ibu Yuliana Tresnawati"
         />
       </Isi>
     </Bagian>

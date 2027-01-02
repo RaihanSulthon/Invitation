@@ -1,4 +1,11 @@
-/* Musik: petikan lembut, dibuat langsung oleh browser */
+/* Musik: file lagu dari pengaturan.js, atau petikan lembut yang dibuat langsung oleh browser */
+import { LAGU } from '../pengaturan.js';
+
+const lagu = LAGU ? new Audio(LAGU) : null;
+if (lagu) {
+  lagu.loop = true;
+  lagu.preload = 'auto';
+}
 let ac,
   out,
   playing = false,
@@ -54,6 +61,16 @@ const feed = () => {
 };
 /* nyalakan atau matikan; hasilnya: apakah musik sedang berbunyi */
 export async function sound(on) {
+  if (lagu) {
+    try {
+      if (on) await lagu.play();
+      else lagu.pause();
+      playing = on;
+    } catch {
+      playing = false;
+    }
+    return playing;
+  }
   try {
     if (!ac) {
       ac = new (window.AudioContext || window.webkitAudioContext)();
@@ -91,7 +108,9 @@ export async function sound(on) {
 /* jeda saat tab disembunyikan */
 export const ikutiTab = () => {
   const f = () => {
-    if (ac && playing) document.hidden ? ac.suspend() : ac.resume();
+    if (!playing) return;
+    if (lagu) document.hidden ? lagu.pause() : lagu.play().catch(() => {});
+    else document.hidden ? ac.suspend() : ac.resume();
   };
   document.addEventListener('visibilitychange', f);
   return () => document.removeEventListener('visibilitychange', f);
