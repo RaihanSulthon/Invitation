@@ -28,7 +28,7 @@ export default function Rsvp() {
   };
 
   return (
-    <Bagian id="rsvp" warna="ivory" renda="beige" atas="bunga" bawah="bunga">
+    <Bagian id="rsvp" warna="ivory" renda="sand" atas="bunga" bawah="bunga">
       <BungaSudut sudut="bl" jenis="low" />
       <BungaSudut sudut="tr" jenis="low" />
       <Isi>

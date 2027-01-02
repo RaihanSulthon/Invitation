@@ -5,7 +5,7 @@ import Ikon from '../komponen/Ikon.jsx';
 import Judul from '../komponen/Judul.jsx';
 import Muncul from '../komponen/Muncul.jsx';
 import Tombol from '../komponen/Tombol.jsx';
-import { cx } from '../lib/bantuan.js';
+import { calm, clamp, cx } from '../lib/bantuan.js';
 import { sekali } from '../lib/gulir.js';
 import { burst } from '../lib/kelopak.js';
 
@@ -54,6 +54,70 @@ function TombolSalin({ sumber, label, kabar, toast, onGagal }) {
   );
 }
 
+/* kedalaman lekuk V, dalam persen tinggi amplop: 0 = tepi atas rata */
+const LEKUK = 58;
+/* milidetik sejak amplop diketuk. Buka: setelah tutupnya (0,7 detik) terangkat.
+   Tutup: rata dulu, baru tutupnya turun (mulai 0,5 detik). */
+const WAKTU_LEKUK = { buka: { tunda: 700, lama: 800 }, tutup: { tunda: 0, lama: 500 } };
+const bentukDepan = (dalam) => `M0 0 50 ${dalam} 100 0V90H0Z`;
+const halus = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2);
+
+/*
+  Sisi depan amplop; tepi atasnya melekuk menjadi V setelah amplop terbuka.
+  Bentuknya digambar ulang tiap frame sebagai SVG, bukan kotak yang dipotong clip-path:
+  Chrome mengabaikan clip-path di sini selama kertas di belakangnya bergerak,
+  sehingga lekuknya muncul mendadak.
+*/
+function DepanAmplop({ on }) {
+  const bentuk = useRef(null);
+  const dalam = useRef(0);
+
+  useEffect(() => {
+    const atur = (d) => {
+      dalam.current = d;
+      bentuk.current.setAttribute('d', bentukDepan(d.toFixed(2)));
+    };
+    const dari = dalam.current,
+      ke = on ? LEKUK : 0;
+    if (calm || dari === ke) {
+      atur(ke);
+      return;
+    }
+    const { tunda, lama } = on ? WAKTU_LEKUK.buka : WAKTU_LEKUK.tutup,
+      mulai = performance.now() + tunda;
+    let id;
+    const gambar = (kini) => {
+      const t = clamp(0, (kini - mulai) / lama, 1);
+      atur(dari + (ke - dari) * halus(t));
+      if (t < 1) id = requestAnimationFrame(gambar);
+    };
+    id = requestAnimationFrame(gambar);
+    return () => cancelAnimationFrame(id);
+  }, [on]);
+
+  return (
+    <svg className="absolute inset-x-0 bottom-0 z-2 size-full" aria-hidden="true">
+      {/* satu gradasi yang sama, sekali dalam satuan viewBox (V) dan sekali dalam tinggi amplop (kotak) */}
+      <defs>
+        {[
+          ['depan-amplop-v', 100],
+          ['depan-amplop', '100%'],
+        ].map(([id, tinggi]) => (
+          <linearGradient key={id} id={id} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2={tinggi}>
+            <stop stopColor="#e9dac1" />
+            <stop offset="1" stopColor="#dcc8a8" />
+          </linearGradient>
+        ))}
+      </defs>
+      {/* lekuk V ikut melebar bersama amplop; kotak di bawahnya menjaga sudut tetap bulat 6px */}
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+        <path ref={bentuk} fill="url(#depan-amplop-v)" d={bentukDepan(0)} />
+      </svg>
+      <rect y="58%" width="100%" height="42%" rx="6" fill="url(#depan-amplop)" />
+    </svg>
+  );
+}
+
 function Amplop({ bukaan: { ref, on, ganti }, rekening }) {
   return (
     <button
@@ -72,7 +136,13 @@ function Amplop({ bukaan: { ref, on, ganti }, rekening }) {
             : '[transition:transform_1.1s_var(--ease-soft)_.1s]',
         )}
       >
-        <b className="block font-alegreya text-[24px]/[1.1] font-bold tracking-[.04em]">BCA</b>
+        <img
+          className="mx-auto h-7.5 w-auto"
+          src="img/bca.svg"
+          width="1000"
+          height="313"
+          alt="BCA"
+        />
         <strong
           ref={rekening}
           id="rek"
@@ -82,7 +152,7 @@ function Amplop({ bukaan: { ref, on, ganti }, rekening }) {
         </strong>
         A.N. FAUZAN
       </span>
-      <span className="absolute inset-x-0 bottom-0 z-2 h-full rounded-[6px] [background:linear-gradient(#e9dac1,#dcc8a8)] [clip-path:polygon(0_0,50%_58%,100%_0,100%_100%,0_100%)]" />
+      <DepanAmplop on={on} />
       <span
         className={cx(
           'absolute inset-x-0 top-0 h-[62%] origin-top [filter:drop-shadow(0_3px_3px_#5e472a44)]',
@@ -165,7 +235,7 @@ export default function TandaKasih({ toast }) {
   const alamat = useRef(null);
 
   return (
-    <Bagian id="kasih" warna="beige" renda="sand" atas="bunga" bawah="bunga">
+    <Bagian id="kasih" warna="sand" renda="beige" atas="bunga" bawah="bunga">
       <BungaSudut sudut="tl" jenis="low" />
       <BungaSudut sudut="br" jenis="corner" />
       <Isi>

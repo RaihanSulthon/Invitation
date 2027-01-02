@@ -11,7 +11,7 @@ export default function Penutup() {
     <section
       ref={jalan}
       id="akhir"
-      className={cx('relative h-[200svh] bg-ivory [--up:var(--color-beige)]', RENDA)}
+      className={cx('relative h-[200svh] bg-ivory [--up:var(--color-sand)]', RENDA)}
     >
       <div className={LAYAR}>
         <Panggung className="transform-[scale(calc(1_+_(1_-_var(--p,1))_*_(1_-_var(--p,1))_*_2.6))]" />

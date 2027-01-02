@@ -55,9 +55,9 @@ export default function App() {
         <Mempelai />
         <Galeri />
         <Acara />
+        <TandaKasih toast={toast} />
         <Rsvp />
         <Ucapan />
-        <TandaKasih toast={toast} />
         <Penutup />
       </main>
       <Progres tersembunyi={tertutup} />
